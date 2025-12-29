@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gather chat app💬</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body {
+            background-color: #d1d7db;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .app-container {
+            width: 90%;
+            height: 90vh;
+            background-color: #fff;
+            display: flex;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        .sidebar {
+            width: 30%;
+            border-right: 1px solid #ddd;
+            display: flex;
+            flex-direction: column;
+            background-color: #fff;
+        }
+        .sidebar-header {
+            background-color: #f0f2f5;
+            padding: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+        .sidebar-header h3 {
+            color: #54656f;
+        }
+        .contact-list {
+            overflow-y: auto;
+            flex: 1;
+        }
+        .contact {
+            padding: 15px 20px;
+            cursor: pointer;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background 0.2s;
+        }
+        .contact:hover { background-color: #f5f5f5; }
+        .contact.active-contact { background-color: #e9edef; }
+        .contact-info h4 { font-size: 16px; margin-bottom: 5px; color: #111; }
+        .contact-info p { font-size: 13px; color: #666; }
+        .chat-area {
+            width: 70%;
+            display: flex;
+            flex-direction: column;
+            background-color: #e5ddd5;
+            background-image: 
+                radial-gradient(#b4b7b6 1.5px, transparent 1.5px), 
+                radial-gradient(#b4b7b6 1.5px, transparent 1.5px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+        }
+        .chat-header {
+            background-color: #f0f2f5;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #ddd;
+            height: 60px;
+        }
+        .chat-header h3 {
+            font-size: 18px;
+            color: #111;
+        }
+        .messages-container {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: none; 
+            flex-direction: column;
+            gap: 10px;
+        }
+        .messages-container.active-chat { display: flex; }
+        .message {
+            max-width: 60%;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.4;
+            position: relative;
+            box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+        }
+        .received { background-color: #fff; align-self: flex-start; border-top-left-radius: 0; }
+        .sent { background-color: #dcf8c6; align-self: flex-end; border-top-right-radius: 0; }
+        .chat-input {
+            padding: 10px;
+            background-color: #f0f2f5;
+            display: flex;
+            align-items: center;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            outline: none;
+            margin: 0 10px;
+        }
+
+        .chat-input button {
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 20px;
+            color: #54656f;
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h3>Chats</h3>
+        </div>
+        <div class="contact-list">
+            <div class="contact active-contact" onclick="openChat('chat1', this, 'Alice')">
+                <div class="contact-info">
+                    <h4>MOM</h4>
+                    <p>See you tomorrow!</p>
+                </div>
+            </div>
+            <div class="contact" onclick="openChat('chat2', this, 'Bob')">
+                <div class="contact-info">
+                    <h4>DAD</h4>
+                    <p>Can you send the files?</p>
+                </div>
+            </div>
+            <div class="contact" onclick="openChat('chat3', this, 'Charlie')">
+                <div class="contact-info">
+                    <h4>ARUN</h4>
+                    <p>Haha that was funny</p>
+                </div>
+            </div>
+            <div class="contact" onclick="openChat('chat4', this, 'Diana')">
+                <div class="contact-info">
+                    <h4>DINESH</h4>
+                    <p>Where are we meeting?</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="chat-area">
+        <div class="chat-header">
+            <h3 id="current-chat-name">MOM</h3>
+        </div>
+        <div id="chat1" class="messages-container active-chat">
+            <div class="message received">Hi MOM here!</div>
+            <div class="message sent">Hey MOM, what's up?</div>
+            <div class="message received">Just planning for tomorrow.</div>
+        </div>
+        <div id="chat2" class="messages-container">
+            <div class="message received">Hey, it's DAD.</div>
+            <div class="message received">Did you finish the report?</div>
+            <div class="message sent">Almost done, give me 10 mins.</div>
+        </div>
+        <div id="chat3" class="messages-container">
+            <div class="message sent">Did you see the game last night?</div>
+            <div class="message received">Yeah! It was insane.</div>
+            <div class="message sent">Total comeback.</div>
+        </div>
+        <div id="chat4" class="messages-container">
+            <div class="message received">Are we still on for lunch?</div>
+            <div class="message sent">Yes, 1 PM right?</div>
+            <div class="message received">Perfect, see you then.</div>
+        </div>
+        <div class="chat-input">
+            <button>☺</button>
+            <input type="text" placeholder="Type a message">
+            <button>➤</button>
+        </div>
+    </div>
+</div>
+<script>
+    function openChat(chatId, contactElement, name) {
+
+        var chats = document.getElementsByClassName('messages-container');
+        for (var i = 0; i < chats.length; i++) {
+            chats[i].classList.remove('active-chat');
+        }
+        document.getElementById(chatId).classList.add('active-chat');
+        var contacts = document.getElementsByClassName('contact');
+        for (var i = 0; i < contacts.length; i++) {
+            contacts[i].classList.remove('active-contact');
+        }
+        contactElement.classList.add('active-contact');
+        document.getElementById('current-chat-name').innerText = name;
+    }
+</script>
+</body>
+</html>
